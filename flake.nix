@@ -1,7 +1,7 @@
 {
   description = "Flake for streamlining the creation of QEMU VMs via nix build-vm and systemd";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     test-vm = {
       url = "github:jimurrito/nixos-test-vm";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,7 +43,7 @@
                 services.quick-qemu = {
                   enable = true;
                   # use the localsource for the VM repo
-                  configRepo = ./.;
+                  configRepo = "${./.}";
                   virtualmachines = {
                     nested-vm = {
                       enable = true;
